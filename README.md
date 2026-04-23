@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Halcyon Capital Partners — SENTINEL Onboarding
 
-## Getting Started
+Client onboarding risk assessment prototype for a wealth management firm. Built as part of the Fullstack Software Engineering Assessment.
 
-First, run the development server:
+## Architecture
+
+- **Frontend**: Next.js 16 (React 19, TypeScript, Tailwind CSS)
+- **Backend**: Python FastAPI
+- **Database**: PostgreSQL
+
+## Prerequisites
+
+- Node.js 18+
+- Python 3.10+
+- PostgreSQL running on port 5431 with database `sentinel`
+
+## Running Locally
+
+### Backend (FastAPI)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd sentinel-engg
+pip install fastapi uvicorn sqlalchemy psycopg2-binary pydantic
+uvicorn app.main:app --reload
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Backend runs at `http://localhost:8000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Frontend (Next.js)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd sentinel-app
+npm install
+npm run dev
+```
 
-## Learn More
+Frontend runs at `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+### Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+PostgreSQL should be running with:
+- Host: `localhost`
+- Port: `5431`
+- User: `postgres`
+- Password: `admin`
+- Database: `sentinel`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Tables are auto-created on first backend startup.
 
-## Deploy on Vercel
+## Key Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Risk Classification Engine**: Automated risk tiering (HIGH/MEDIUM/LOW) per SENTINEL regulatory criteria
+- **Onboarding Form**: New client assessment with real-time risk calculation
+- **CSV Bulk Import**: Upload historical records with dirty-data handling and risk mismatch detection
+- **Audit Trail**: Every action logged with timestamps, performer, and before/after snapshots
+- **Data Quality Alerts**: Dashboard surfaces risk mismatches and incomplete documentation
+- **Offline Awareness**: Local storage queue with sync-on-reconnect
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+
+See [APPROACH.md](./APPROACH.md) for the full approach document including problem analysis, stakeholder questions, technical decisions, and AI usage.
+"# Sentinel_front_end" 
